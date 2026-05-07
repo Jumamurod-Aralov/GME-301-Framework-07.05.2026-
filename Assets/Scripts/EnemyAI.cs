@@ -4,13 +4,20 @@ using UnityEngine.AI;
 public class EnemyAI : MonoBehaviour
 {
     private NavMeshAgent _agent;
-    [SerializeField] private Transform _startPoint; // Assign in Inspector
-    [SerializeField] private Transform _endPoint;   // Assign in Inspector
+    [SerializeField] private Transform _endPoint;
 
     void Start()
     {
-        transform.position = _startPoint.position; // Spawn at start
         _agent = GetComponent<NavMeshAgent>();
         _agent.SetDestination(_endPoint.position);
+    }
+
+    void Update()
+    {
+        // Check if reached end point
+        if (!_agent.pathPending && _agent.remainingDistance < 0.5f)
+        {
+            SpawnManager.Instance.ReturnEnemyToPool(gameObject);
+        }
     }
 }
